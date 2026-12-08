@@ -19,13 +19,13 @@
   <div class="bench">
     <div class="pane">
       <div class="pane-head">
-        <div class="step"><i>1</i> Paste your query</div>
+        <div class="step" id="stepA"><i>1</i> Paste your query</div>
         <div class="actions">
           <button class="btn" id="clearBtn" type="button">Clear</button>
         </div>
       </div>
       <textarea id="src" spellcheck="false" aria-label="Your SQL query" placeholder="SELECT ... FROM ... JOIN ... WHERE ..."></textarea>
-      <div class="opts">
+      <div class="opts" id="opts">
         <div class="field">
           <label for="keyVal">Only check these IDs (optional)</label>
           <input id="keyVal" type="text" placeholder="e.g. 0012345, 0067890" autocomplete="off">
@@ -39,18 +39,21 @@
 
     <div class="pane">
       <div class="pane-head">
-        <div class="step"><i>2</i> Copy the debug query</div>
+        <div class="step" id="stepB"><i>2</i> Copy the debug query</div>
         <div class="actions">
           <div class="tabs" role="tablist" aria-label="Query type">
             <button class="tab" role="tab" id="tabFlags" aria-selected="true" type="button">Flags per person</button>
             <button class="tab" role="tab" id="tabCounts" aria-selected="false" type="button">Failure counts</button>
             <button class="tab" role="tab" id="tabWf" aria-selected="false" type="button">Waterfall</button>
             <button class="tab" role="tab" id="tabMiss" aria-selected="false" type="button">NO Entry ? Why ?</button>
+            <button class="tab" role="tab" id="tabCmp" aria-selected="false" type="button">Compare</button>
           </div>
           <button class="btn primary" id="copyBtn" type="button">Copy query</button>
+          <button class="btn" id="cmpClear" type="button" hidden>Clear</button>
         </div>
       </div>
       <div class="code" id="code"></div>
+      <textarea id="srcB" spellcheck="false" aria-label="Query B" placeholder="Query B: SELECT ... FROM ... JOIN ... WHERE ..." hidden></textarea>
       <div class="qs" id="qs" hidden></div>
       <div class="notes" id="notes"></div>
     </div>
@@ -104,6 +107,20 @@
     </div>
     <div class="wf-head"><span></span><span>Step</span><span>Mode</span><span>Remaining</span><span>Removed</span><span>Left</span><span title="People who fail only this step and pass every other step that is on">Only blocker</span><span></span></div>
     <div id="wfRows"></div>
+  </section>
+
+  <section class="wf cmp" id="cmp" hidden>
+    <div class="ref-head">
+      <div>
+        <h2>Compare two queries</h2>
+        <p>Query A is on the left, query B on the right. The page lines up both queries' tables and conditions and shows what is different. Spacing, comments, upper/lower case and alias names do not count as differences.</p>
+      </div>
+      <div class="cmp-pills" id="cmpPills"></div>
+    </div>
+    <div class="note" id="cmpMsg" hidden></div>
+    <div class="cmp-sub">Logic gaps</div>
+    <div id="cmpGaps"></div>
+    <div class="cmp-same" id="cmpSame"></div>
   </section>
 
   <section class="ref">
